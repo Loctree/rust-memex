@@ -169,27 +169,27 @@ async fn seed_documents(storage: &StorageManager) {
     let docs = vec![
         doc_with_layer_and_hash(
             "klaud-outer",
-            "klaudiusz-memories",
+            "agent-memories",
             SliceLayer::Outer,
             "Structured summary about patient follow-up and medication changes.",
             "hash-klaud-outer",
             None,
             json!({
                 "indexed_at": "2026-04-18T09:15:00Z",
-                "source": "klaudiusz-summary.md"
+                "source": "agent-summary.md"
             }),
             &["patient", "summary"],
         ),
         doc_with_layer_and_hash(
             "klaud-core",
-            "klaudiusz-memories",
+            "agent-memories",
             SliceLayer::Core,
             "Detailed clinical note with multiple sentences. The record includes observations, medication timing, and recovery guidance.",
             "hash-klaud-core",
             None,
             json!({
                 "indexed_at": "2026-04-18T09:25:00Z",
-                "source": "klaudiusz-core.md"
+                "source": "agent-core.md"
             }),
             &["clinical", "recovery"],
         ),
@@ -371,7 +371,7 @@ async fn audit_endpoint_returns_contract_json() {
         .clone()
         .oneshot(
             Request::builder()
-                .uri("/api/audit?ns=klaudiusz-memories&threshold=80")
+                .uri("/api/audit?ns=agent-memories&threshold=80")
                 .body(Body::empty())
                 .unwrap(),
         )
@@ -380,7 +380,7 @@ async fn audit_endpoint_returns_contract_json() {
 
     assert_eq!(response.status(), StatusCode::OK);
     let audit: AuditResult = response_json(response).await;
-    assert_eq!(audit.namespace, "klaudiusz-memories");
+    assert_eq!(audit.namespace, "agent-memories");
     assert!(audit.document_count >= 2);
 }
 
@@ -415,7 +415,7 @@ async fn namespace_stats_endpoint_returns_layer_distribution() {
         .clone()
         .oneshot(
             Request::builder()
-                .uri("/api/stats/klaudiusz-memories")
+                .uri("/api/stats/agent-memories")
                 .body(Body::empty())
                 .unwrap(),
         )
@@ -424,7 +424,7 @@ async fn namespace_stats_endpoint_returns_layer_distribution() {
 
     assert_eq!(response.status(), StatusCode::OK);
     let stats: NamespaceStats = response_json(response).await;
-    assert_eq!(stats.name, "klaudiusz-memories");
+    assert_eq!(stats.name, "agent-memories");
     assert!(stats.total_chunks >= 2);
     assert_eq!(stats.layer_counts.get("outer"), Some(&1));
     assert_eq!(stats.layer_counts.get("core"), Some(&1));

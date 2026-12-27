@@ -29,6 +29,17 @@ All notable changes to this project will be documented in this file.
 - `ServerConfig::features` field removed
 - `maintenance::new` signature changed to `new(namespace, db_path)`
 
+## [0.6.6] - 2026-12-27
+
+### Changed
+
+- The remote MLX fallback now defaults to `http://localhost`, as the installer
+  already documents. Earlier versions tried a host named `dragon`. Set
+  `DRAGON_BASE_URL` or `dragon_url` to use a remote server.
+- Provider detection no longer probes that host.
+- Updated `aicx-parser` to 0.17.7.
+- Examples and tests use invented names and paths.
+
 ## [0.5.0] - 2026-04-10
 
 ### Added
@@ -106,7 +117,7 @@ All notable changes to this project will be documented in this file.
   - Host info displayed in health check
   - Config TOML includes hostname and path mode comments
 - **Multi-Host Database Paths** - Separate databases per machine
-  - Pattern: `~/.ai-memories/lancedb.dragon`, `~/.ai-memories/lancedb.mgbook16`, etc.
+  - Pattern: `~/.ai-memories/lancedb.laptop`, `~/.ai-memories/lancedb.desktop`, etc.
   - Avoids conflicts when syncing config across machines
   - `MemexCfg::effective_db_path()` handles path resolution
 
@@ -171,7 +182,7 @@ All notable changes to this project will be documented in this file.
 - **CLI `--auto-route` flag** - Automatic search mode selection for `search` command
   - Analyzes query intent and selects optimal mode (vector/bm25/hybrid)
   - Displays intent, confidence, and loctree suggestions when applicable
-  - Example: `rust-memex search -n memories -q "when did we buy dragon" --auto-route`
+  - Example: `rust-memex search -n memories -q "when did we buy the printer" --auto-route`
 - **MCP `auto_route` parameter** - Added to `rag_search` and `memory_search` tools
   - When `true`, QueryRouter overrides explicit `mode` parameter
   - Enables intelligent mode selection for AI agents

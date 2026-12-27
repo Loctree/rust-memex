@@ -67,7 +67,7 @@ impl FromStr for Scope {
 /// A single token entry persisted in tokens.json (v2 schema).
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TokenEntry {
-    /// Human-readable identifier (e.g., "monika-iphone")
+    /// Human-readable identifier (e.g., "alice-phone")
     pub id: String,
     /// Argon2id hash of the token. Plaintext never stored.
     pub token_hash: String,
@@ -660,14 +660,14 @@ mod tests {
             id: "limited".to_string(),
             token_hash: String::new(),
             scopes: vec![Scope::Read],
-            namespaces: vec!["kb:claude".to_string(), "kb:mikserka".to_string()],
+            namespaces: vec!["kb:claude".to_string(), "kb:notes".to_string()],
             expires_at: None,
             description: "limited".to_string(),
             created_at: Utc::now(),
         };
 
         assert!(entry.has_namespace_access("kb:claude"));
-        assert!(entry.has_namespace_access("kb:mikserka"));
+        assert!(entry.has_namespace_access("kb:notes"));
         assert!(!entry.has_namespace_access("kb:reports"));
     }
 

@@ -17,8 +17,8 @@
 //! priority = 1
 //!
 //! [[embeddings.providers]]
-//! name = "dragon"
-//! base_url = "http://dragon:12345"
+//! name = "remote"
+//! base_url = "http://localhost:12345"
 //! model = "Qwen/Qwen3-Embedding-4B"
 //! priority = 2
 //! ```
@@ -192,8 +192,8 @@ impl Default for EmbeddingConfig {
                     endpoint: default_embeddings_endpoint(),
                 },
                 ProviderConfig {
-                    name: "dragon".to_string(),
-                    base_url: "http://dragon:12345".to_string(),
+                    name: "remote".to_string(),
+                    base_url: "http://localhost:12345".to_string(),
                     model: "Qwen/Qwen3-Embedding-4B".to_string(),
                     priority: 2,
                     endpoint: default_embeddings_endpoint(),
@@ -262,7 +262,7 @@ impl Default for MlxConfig {
         Self {
             disabled: false,
             local_port: 12345,
-            dragon_url: "http://dragon".to_string(),
+            dragon_url: "http://localhost".to_string(),
             dragon_port: 12345,
             embedder_model: "Qwen/Qwen3-Embedding-4B".to_string(),
             reranker_model: "Qwen/Qwen3-Reranker-4B".to_string(),
@@ -286,7 +286,7 @@ impl MlxConfig {
             .unwrap_or(12345);
 
         let dragon_url =
-            std::env::var("DRAGON_BASE_URL").unwrap_or_else(|_| "http://dragon".to_string());
+            std::env::var("DRAGON_BASE_URL").unwrap_or_else(|_| "http://localhost".to_string());
 
         let dragon_port = std::env::var("DRAGON_EMBEDDER_PORT")
             .ok()
@@ -371,7 +371,7 @@ impl MlxConfig {
                     endpoint: default_embeddings_endpoint(),
                 },
                 ProviderConfig {
-                    name: "dragon".to_string(),
+                    name: "remote".to_string(),
                     base_url: format!("{}:{}", self.dragon_url, self.dragon_port),
                     model: self.embedder_model.clone(),
                     priority: 2,
@@ -1377,7 +1377,7 @@ mod tests {
         let legacy = MlxConfig {
             disabled: false,
             local_port: 12345,
-            dragon_url: "http://dragon".into(),
+            dragon_url: "http://localhost".into(),
             dragon_port: 12345,
             embedder_model: "test-model".into(),
             reranker_model: "rerank-model".into(),

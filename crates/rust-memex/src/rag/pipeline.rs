@@ -1716,8 +1716,8 @@ mod tests {
         let selected = select_pipeline_chunker(
             None,
             SliceMode::Flat,
-            Path::new("/Users/silver/memex-index-staging/miksa-clean/conversation.md"),
-            "kb:mikserka",
+            Path::new("/Users/alice/index-staging/notes-clean/conversation.md"),
+            "kb:notes",
         );
 
         assert_eq!(selected, ChunkerKind::Flat);
@@ -1728,7 +1728,7 @@ mod tests {
         let selected = select_pipeline_chunker(
             None,
             SliceMode::Onion,
-            Path::new("/Users/polyversai/.aicx/store/Loctree/session.md"),
+            Path::new("/Users/alice/.aicx/store/Loctree/session.md"),
             "aicx",
         );
 
