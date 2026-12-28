@@ -39,6 +39,16 @@ All notable changes to this project will be documented in this file.
 - Provider detection no longer probes that host.
 - Updated `aicx-parser` to 0.17.7.
 - Examples and tests use invented names and paths.
+- The SSE stream now announces a relative message address (`/mcp/messages/` or
+  `/messages/`) instead of one built from the `Host` header, so it also works
+  behind a proxy.
+
+### Added
+
+- The `/mcp`, `/sse` and `/messages` routes are also accepted without a
+  trailing slash.
+- When a document has no timestamp in its metadata, its date is read from the
+  file path (`2026-01-31`, `2026_01_31` or `20260131`).
 
 ## [0.5.0] - 2026-04-10
 
