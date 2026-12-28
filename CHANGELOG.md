@@ -29,6 +29,16 @@ All notable changes to this project will be documented in this file.
 - `ServerConfig::features` field removed
 - `maintenance::new` signature changed to `new(namespace, db_path)`
 
+## [0.6.7] - 2026-12-29
+
+### Security
+
+- Updated the PDF reader and locked dependencies to pick up upstream security
+  fixes.
+- OpenID Connect still depends on RSA 0.9, which is affected by
+  RUSTSEC-2023-0071. The published OpenID Connect library does not yet support
+  the patched RSA release.
+
 ## [0.6.6] - 2026-12-27
 
 ### Changed
