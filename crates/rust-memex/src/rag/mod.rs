@@ -1368,7 +1368,6 @@ fn looks_like_path_fragment(token: &str) -> bool {
         "users",
         "library",
         "claude",
-        "polyversai",
         "vibecrafted",
         "rust",
         "memex",
@@ -4761,7 +4760,7 @@ mod tests {
     #[test]
     fn keyword_extraction_splits_paths_and_filters_session_tokens() {
         let keywords = extract_keywords(
-            "/Users/silver/Git/tools/TwinSweep session 2ff4de8b9a4e1234567890abcdef notes",
+            "/Users/alice/code/tools/TwinSweep session 2ff4de8b9a4e1234567890abcdef notes",
             10,
         );
 
@@ -4803,14 +4802,14 @@ mod tests {
 
 [signals]
 Results:
-- AICX lookup działa
+- Lookup działa
 [/signals]
 
-[09:14:00] assistant: Tak, i to właśnie jest sedno: `aicx-dragon` to żywy endpoint MCP.
-[09:15:33] user: ziom ale ty sobie sam skonfigurowałeś ~/.codex/config.toml
-[09:15:47] assistant: Sprawdzam teraz lokalny kontrakt konfiguracji MCP dla Codexa.
-[09:15:55] reasoning: **Checking config contract**
-[09:16:06] assistant: Składnia configu wygląda już poprawnie według samego Codexa.
+[09:14:00] assistant: Lista zakupów jest już gotowa do sprawdzenia.
+[09:15:33] user: dopisz jeszcze farbę i pędzel
+[09:15:47] assistant: Sprawdzam, czy farba już jest na liście.
+[09:15:55] reasoning: **Checking the list**
+[09:16:06] assistant: Dopisane, lista ma teraz pięć pozycji.
 "#;
 
         let docs = extract_markdown_transcript_documents(raw, Path::new("sample.md"))

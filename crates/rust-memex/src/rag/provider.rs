@@ -391,20 +391,17 @@ fn doc_to_timeline_entries(doc: &FileContent) -> Result<Vec<aicx_parser::Timelin
     }
 
     if entries.is_empty() {
-        entries.push(aicx_parser::TimelineEntry {
+        entries.push(document_entry(
             timestamp,
-            agent: "rust-memex".to_string(),
             session_id,
-            role: "assistant".to_string(),
-            message: doc.text.clone(),
-            frame_kind: Some(aicx_parser::FrameKind::AgentReply),
-            branch: None,
-            cwd: doc
-                .path
+            "assistant".to_string(),
+            doc.text.clone(),
+            Some(aicx_parser::FrameKind::AgentReply),
+            doc.path
                 .parent()
                 .and_then(Path::to_str)
                 .map(ToString::to_string),
-        });
+        ));
     }
 
     Ok(entries)
@@ -445,16 +442,46 @@ fn push_entry(
         "tool" => Some(aicx_parser::FrameKind::ToolCall),
         _ => None,
     };
-    entries.push(aicx_parser::TimelineEntry {
+    entries.push(document_entry(
         timestamp,
-        agent: "rust-memex".to_string(),
-        session_id: session_id.to_string(),
+        session_id.to_string(),
         role,
         message,
         frame_kind,
-        branch: None,
         cwd,
-    });
+    ));
+}
+
+/// Entry built from an indexed document rather than a parsed agent session, so
+/// everything the session parser would have proved stays unset.
+fn document_entry(
+    timestamp: chrono::DateTime<Utc>,
+    session_id: String,
+    role: String,
+    message: String,
+    frame_kind: Option<aicx_parser::FrameKind>,
+    cwd: Option<String>,
+) -> aicx_parser::TimelineEntry {
+    aicx_parser::TimelineEntry {
+        timestamp,
+        agent: "rust-memex".to_string(),
+        session_id,
+        role,
+        message,
+        frame_kind,
+        cwd,
+        frame_class: None,
+        lineage_origin: None,
+        branch: None,
+        scope_conflict: false,
+        scope_unattributed: false,
+        scope_workdirs: Vec::new(),
+        session_kind: None,
+        timestamp_source: None,
+        source_path: None,
+        source_sha256: None,
+        source_line_span: None,
+    }
 }
 
 fn role_heading(line: &str) -> Option<&'static str> {
